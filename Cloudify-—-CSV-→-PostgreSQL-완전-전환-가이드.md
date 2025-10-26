@@ -1,12 +1,9 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>좋아 👍 완벽하게 이해했네.<br>
-그럼 지금 우리가 쓰고 있는 <strong>CSV 기반 의사 DB 구조</strong>(<code inline="">CsvLoader</code>, <code inline="">SongRecord</code>, <code inline="">constraints.csv</code>)를<br>
-<strong>PostgreSQL 실제 DB 구조로 전환하는 전체 코드 세트</strong>를 만들어줄게.</p>
+<!--StartFragment--><html><head></head><body>
 <hr>
 <h1>🧭 Cloudify — CSV → PostgreSQL 완전 전환 가이드</h1>
-<p>이건 <strong>현재 프로젝트(api-spring)</strong> 에 바로 적용 가능한 형태야.<br>
-<code inline="">CsvLoader</code>와 <code inline="">SongRecord</code> 기반 추천 시스템을 <strong>DB 엔티티 구조</strong>로 교체할 거야.</p>
+<code inline="">CsvLoader</code>와 <code inline="">SongRecord</code> 기반 추천 시스템을 <strong>DB 엔티티 구조</strong>로 교체
 <hr>
 <h2>🧩 1️⃣ build.gradle 수정</h2>
 <p>PostgreSQL + JPA 사용을 위해 의존성 추가 👇</p>
@@ -126,7 +123,7 @@ public interface SongRepository extends JpaRepository&lt;SongEntity, Long&gt; {
 }
 </code></pre>
 <blockquote>
-<p>✅ 이건 “SQL 없이 자동으로” 쿼리 메서드를 만들어주는 JPA 인터페이스야.</p>
+<p>✅ 이건 “SQL 없이 자동으로” 쿼리 메서드를 만들어주는 JPA 인터페이스.</p>
 </blockquote>
 <hr>
 <h2>🧠 6️⃣ RecommendationService.java (DB 버전)</h2>
@@ -222,12 +219,12 @@ public class RecommendationService {
 </code></pre>
 <blockquote>
 <p>⚙️ 여기서는 <code inline="">CsvLoader</code> 대신 <code inline="">SongRepository</code>에서 DB 데이터를 직접 가져옴.<br>
-이제 songs.csv 없이 DB에서 바로 추천이 동작해.</p>
+이제 songs.csv 없이 DB에서 바로 추천이 동작.</p>
 </blockquote>
 <hr>
 <h2>🧾 7️⃣ 초기 데이터 로드 (선택)</h2>
 <p>만약 기존 <code inline="">songs.csv</code> 데이터를 DB에 넣고 싶다면<br>
-간단한 초기화용 SQL 파일을 <code inline="">src/main/resources/data.sql</code> 에 넣어두면 돼 👇</p>
+간단한 초기화용 SQL 파일을 <code inline="">src/main/resources/data.sql</code> 에 넣어두면 됨 👇</p>
 <pre><code class="language-sql">INSERT INTO songs (title, artist, mood, genre, activity, branch, tempo)
 VALUES ('밤양갱', '비비(BIBI)', 'comfort', 'city_pop', 'unwind', 'calm', 'slow');
 </code></pre>
@@ -252,11 +249,10 @@ CRUD | 불가능 (조회 전용) | 완전 가능
 <p><strong>LLM 파서 + 추천 시스템 + YouTube 연동</strong> 에 더해</p>
 </li>
 <li>
-<p><strong>실제 PostgreSQL 데이터베이스 기반 추천 시스템</strong>으로 진화한 거야.</p>
+<p><strong>실제 PostgreSQL 데이터베이스 기반 추천 시스템</strong>으로 변환
 </li>
 </ul>
 <hr>
-<p>원하면 이 DB 버전을 실제로 배포 가능한 형태 (docker-compose.yml 포함, PostgreSQL 자동 세팅) 로도 만들어줄 수 있어.<br>
-그거까지 해줄까? (로컬에서 바로 띄워지는 버전으로)</p></body></html><!--EndFragment-->
+</body></html><!--EndFragment-->
 </body>
 </html>
