@@ -253,6 +253,10 @@ CRUD | 불가능 (조회 전용) | 완전 가능
 </li>
 </ul>
 <hr>
+
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/2a6f348d-fe97-4add-ae74-b27b5e957f62" />
+
+
 </body></html><!--EndFragment-->
 </body>
 </html>
