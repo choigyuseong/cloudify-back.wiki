@@ -254,7 +254,7 @@ CRUD | 불가능 (조회 전용) | 완전 가능
 </ul>
 <hr>
 
-<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/2a6f348d-fe97-4add-ae74-b27b5e957f62" />
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/ffc41783-1eb5-49bd-9c80-d09ea95c853c" />
 
 
 </body></html><!--EndFragment-->
